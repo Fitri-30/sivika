@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sivika - Early Warning System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="login">
+    <div class="brand">
+      <img src="logo-sivika.png" alt="Sivika" class="brand-logo-img">
+      <div class="brand-text">
+        <strong>SIVIKA</strong>
+        <small>Sivitas Akademika · Early Warning System</small>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Pengajar (Dosen / Guru)</h3>
+          <p class="mut" style="text-align:left; margin-top:0;">Masukkan nama Anda untuk mengelola bobot, data kelas, dan intervensi dini.</p>
+        </div>
+        <form class="row" style="margin-bottom:0;" onsubmit="return loginPengajar(event)">
+          <input id="namaDosen" type="text" placeholder="Contoh: Budi Santoso" style="flex:1; min-width:0;">
+          <button class="p" type="submit">Masuk sebagai Pengajar</button>
+        </form>
+        <div id="dosenErr" class="err"></div>
+      </div>
+      <div class="card">
+        <div>
+          <h3>Pelajar (Mahasiswa / Siswa)</h3>
+          <p class="mut" style="text-align:left; margin-top:0;">Masukkan NIM Anda untuk memantau progres dan target pemulihan belajar.</p>
+        </div>
+        <form class="row" style="margin-bottom:0;" onsubmit="event.preventDefault(); const id=document.getElementById('sid').value.trim(); if(!id){document.getElementById('loginErr').textContent='Masukkan NIM atau ID Anda.';return;} location.href='pelajar.html?nim='+encodeURIComponent(id);">
+          <input id="sid" placeholder="Contoh: 25611032" style="flex:1; min-width:0;">
+          <button class="p" type="submit">Masuk sebagai Pelajar</button>
+        </form>
+        <div id="loginErr" class="err"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="splash">
+    <img src="logo-sivika.png" alt="Logo Sivika" class="splash-logo-img">
+    <h1 class="splash-title">SIVIKA</h1>
+    <p class="splash-tag">EARLY-WARNING SYSTEM</p>
+  </div>
+
+  <script>
+    (function () {
+      const el = document.getElementById('splash');
+      if (sessionStorage.getItem('sivika_splash_done')) {
+        el.remove();
+        return;
+      }
+      sessionStorage.setItem('sivika_splash_done', '1');
+      setTimeout(() => {
+        el.classList.add('hide');
+        setTimeout(() => el.remove(), 500);
+      }, 1400);
+    })();
+
+    function loginPengajar(e) {
+      e.preventDefault();
+      const nama = document.getElementById('namaDosen').value.trim();
+      const err = document.getElementById('dosenErr');
+      if (!nama) {
+        err.textContent = 'Masukkan nama Anda terlebih dahulu.';
+        return false;
+      }
+      sessionStorage.setItem('sivika_role', 'pengajar');
+      sessionStorage.setItem('sivika_dosen', nama);
+      location.href = 'pengajar.html';
+      return false;
+    }
+  </script>
+</body>
+</html>
