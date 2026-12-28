@@ -1,0 +1,629 @@
+:root {
+  --bg-page: #edf1f7;
+  --sidebar-bg: #0f172a;       /* Sidebar biru gelap elegan */
+  --sidebar-text: #cbd5e1;
+  --sidebar-muted: #64748b;
+  --card-bg: #ffffff;
+  --line: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --mut: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 12px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 14px/1.55 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(37, 99, 235, 0.08), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(14, 165, 233, 0.07), transparent 40%),
+    var(--bg-page);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.brand {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+.brand small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mut);
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+
+/* Kartu Efek Kaca (Apple Card) */
+.card {
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Tombol Pill & Soft */
+button {
+  font: inherit;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+button.p {
+  background: var(--primary);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+button.p:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+button.sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+input, select, textarea {
+  font: inherit;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 15%, transparent);
+  background: #fff;
+}
+
+label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+/* KPI Apple Style */
+.kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.kpi > div {
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.kpi b {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.kpi span {
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 500;
+}
+
+/* Tabel Bersih */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: var(--mut);
+  background: rgba(248, 250, 252, 0.6);
+}
+tr:last-child td { border-bottom: none; }
+.scroll { overflow-x: auto; max-height: 420px; }
+
+/* Badge Status */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text);
+}
+.badge.Aman, .badge.LULUS, .badge.Selesai { background: rgba(52, 199, 89, 0.16); color: #1a7f37; }
+.badge.Waspada, .badge.Menunggu { background: rgba(255, 149, 0, 0.16); color: #9a5100; }
+.badge.Kritis, .badge.GAGAL { background: rgba(255, 59, 48, 0.15); color: #c41c13; }
+
+.mut { color: var(--mut); font-size: 13px; }
+.okt { color: var(--ok); font-weight: 600; }
+.err { color: var(--bad); font-size: 13px; font-weight: 500; }
+.note {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 113, 227, 0.08);
+  border: 1px solid rgba(0, 113, 227, 0.18);
+  font-size: 13px;
+}
+
+code {
+  background: rgba(15, 23, 42, 0.06);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+svg { width: 100%; height: auto; display: block; }
+svg text { font-size: 11px; fill: var(--mut); }
+/* ========== Tooltip Interaktif Grafik (Apple Style) ========== */
+.svg-tip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -115%) scale(0.95);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  background: rgba(29, 29, 31, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.svg-tip.show {
+  opacity: 1;
+  transform: translate(-50%, -115%) scale(1);
+}
+
+/* Efek saat batang/titik grafik disentuh kursor */
+svg rect,
+svg circle {
+  transition: opacity 0.15s ease, filter 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+
+svg rect:hover {
+  opacity: 1 !important;
+  filter: brightness(1.08);
+}
+
+svg circle:hover {
+  filter: drop-shadow(0 0 5px rgba(0, 113, 227, 0.45));
+}
+/* ========== Upgrade Kontras Sidebar & Kartu ========== */
+aside {
+  background: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+  border-right: none !important;
+}
+
+aside .brand {
+  color: #ffffff !important;
+}
+
+aside .brand small {
+  color: #94a3b8 !important;
+}
+
+aside nav button {
+  color: #cbd5e1 !important;
+  background: transparent !important;
+  border-radius: 10px !important;
+  transition: all 0.15s ease;
+}
+
+aside nav button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+aside nav button.on {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+}
+
+aside .who {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #94a3b8 !important;
+}
+
+aside .who b {
+  color: #ffffff !important;
+}
+
+aside .who a {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #e2e8f0 !important;
+}
+
+aside .who a:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.kpi > div {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--line) !important;
+  border-top: 3px solid var(--primary) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.kpi b {
+  font-size: 26px !important;
+  letter-spacing: -0.02em;
+}
+/* ========== Logo & Brand Sidebar ========== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-text strong {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.brand-text small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #94a3b8 !important;
+  margin-top: 2px;
+}
+
+/* ========== Splash Screen Ala Aplikasi HP ========== */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 75%);
+  color: #ffffff;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-logo-img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.35);
+  animation: splashPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-title {
+  margin: 18px 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  animation: splashFade 0.7s ease 0.15s both;
+}
+
+.splash-tag {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: #94a3b8;
+  font-weight: 500;
+  animation: splashFade 0.7s ease 0.25s both;
+}
+
+@keyframes splashPop {
+  0% { opacity: 0; transform: scale(0.72) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes splashFade {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+/* ========== Responsive Mobile-First: Halaman Awal (index.html) ========== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Container pembungkus halaman login (sesuaikan jika memakai class berbeda) */
+.wrap,
+.landing,
+.login-wrap,
+main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* Judul / Brand di halaman awal */
+.login-head,
+header.brand-header,
+h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  line-height: 1.25;
+}
+
+/* Grid 2 kartu (Pengajar & Pelajar) */
+.grid,
+.cards,
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Default HP: 1 kolom penuh */
+  gap: 16px;
+  width: 100%;
+}
+
+/* Kartu & tombol nyaman disentuh di HP */
+.card {
+  width: 100%;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.row,
+form.row {
+  display: flex;
+  flex-direction: column; /* Default HP: input & tombol menumpuk */
+  gap: 10px;
+  width: 100%;
+}
+
+.row input,
+form.row input {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px; /* Ukuran nyaman untuk sentuhan jari */
+  font-size: 16px;  /* Mencegah auto-zoom di HP iPhone/Safari */
+}
+
+.card button,
+.card a.btn,
+form.row button {
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}
+
+/* Tampilan Tablet & Laptop (lebar layar >= 768px) */
+@media (min-width: 768px) {
+  .wrap,
+  .landing,
+  .login-wrap,
+  main {
+    padding: 40px 24px;
+  }
+
+  .grid,
+  .cards,
+  .role-grid {
+    grid-template-columns: repeat(2, 1fr); /* Laptop: 2 kolom sejajar */
+    gap: 20px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .row,
+  form.row {
+    flex-direction: row; /* Laptop: input & tombol sejajar */
+    align-items: center;
+  }
+
+  .row input,
+  form.row input {
+    flex: 1;
+    width: auto !important;
+  }
+
+  .card button,
+  .card a.btn,
+  form.row button {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+/* ========== Responsive HP (Panel Pengajar & Pelajar) ========== */
+@media (max-width: 768px) {
+  /* Ubah layout sidebar samping -> header atas */
+  .shell {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .shell aside {
+    width: 100% !important;
+    min-height: auto !important;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 14px !important;
+  }
+
+  /* Menu navigasi bisa digeser horizontal seperti tab aplikasi HP */
+  .shell aside nav {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .shell aside nav button {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+
+  /* Area info akun / tombol keluar */
+  .shell aside .who {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+  }
+
+  /* Konten utama */
+  .shell main {
+    padding: 16px 12px !important;
+    width: 100% !important;
+    overflow-x: hidden;
+  }
+
+  /* Tab dalam menu (Impor & Validasi, Tren Mingguan, dll.) */
+  .tabs,
+  .subtabs {
+    display: flex !important;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabs button,
+  .subtabs button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Grid kartu KPI & grafik menumpuk rapi */
+  .kpi,
+  .kpis,
+  .grid,
+  .grid2,
+  .row {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+  }
+
+  /* Tabel bisa digeser ke samping tanpa meluber keluar layar */
+  .card {
+    overflow-x: auto;
+    padding: 14px !important;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  /* Input & tombol nyaman disentuh jari */
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+}
